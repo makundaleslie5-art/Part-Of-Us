@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Application Received | pART of US{% endblock %}
+
+{% block extra_head %}
+<style>
+.application-success {
+    min-height: 65vh;
+    padding: 75px 20px;
+    display: grid;
+    place-items: center;
+    background: #F5F5DC;
+}
+.success-card {
+    width: min(100%, 650px);
+    padding: 45px 30px;
+    background: white;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(1,50,32,.09);
+}
+.success-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #013220;
+    color: #F5F5DC;
+    font-size: 32px;
+}
+.success-card h1 {
+    color: #013220;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 42px;
+}
+.success-reference {
+    display: inline-block;
+    margin: 15px 0;
+    padding: 13px 20px;
+    border: 1px dashed #FF5349;
+    border-radius: 8px;
+    color: #013220;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+.success-card p {
+    line-height: 1.7;
+    color: #555;
+}
+.success-home {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 13px 24px;
+    border-radius: 8px;
+    background: #FF5349;
+    color: white;
+    text-decoration: none;
+    font-weight: 800;
+}
+.success-home:hover {
+    background: #FF4500;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="application-success">
+    <section class="success-card">
+        <div class="success-icon">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <h1>Thank You for Applying!</h1>
+        <p>Your membership application has been received successfully.</p>
+        <p>Your application reference number is:</p>
+        <div class="success-reference">{{ reference_number }}</div>
+        <p>Please keep this reference number for your records.</p>
+        <p><strong>Important:</strong> Your application is currently pending review. Submission does not automatically confirm membership. The organisation will communicate its decision through its authorised process.</p>
+        <a href="/" class="success-home">Return to homepage</a>
+    </section>
+</main>
+{% endblock %}

@@ -13,3 +13,16 @@ backups/
 *.swp
 *.swo
 *~
+
+# SQLite database and temporary journal files
+*.db-*
+*.sqlite*
+data/
+
+# Development backups and temporary copies
+*.backup
+*.before-*
+*.nav-backup
+*.pre-*
+*.before-branding
+requirements.txt.backup

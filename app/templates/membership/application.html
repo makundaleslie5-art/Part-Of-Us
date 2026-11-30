@@ -1,0 +1,336 @@
+{% extends "base.html" %}
+
+{% block title %}Membership Application | pART of US{% endblock %}
+{% block description %}Apply to become a member of pART of US Community Based Organisation.{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="/static/css/membership.css">
+{% endblock %}
+
+{% block content %}
+<main class="membership-page">
+
+    <section class="membership-hero">
+        <span class="membership-eyebrow">YOU BELONG HERE</span>
+        <h1>Become Part of Us</h1>
+        <p>Your health simply begins with you. Join a community built on connection, creativity and growth.</p>
+    </section>
+
+    <section class="membership-intro">
+        <div class="membership-container">
+            <h2>Membership Application</h2>
+            <p>We welcome individuals who share our commitment to community, health and art. Please complete the application below.</p>
+            <div class="membership-notice">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>Submitting this application does not automatically confirm membership. Applications are reviewed in accordance with our Constitution and By-Laws.</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="membership-form-section">
+        <div class="membership-container">
+
+            <div class="membership-progress">
+                <div class="progress-heading">
+                    <span id="stepLabel">Step 1 of 5</span>
+                    <span id="stepPercent">20% complete</span>
+                </div>
+                <div class="progress-track">
+                    <div id="progressBar"></div>
+                </div>
+                <div class="step-indicators">
+                    <span class="step-dot active">1</span>
+                    <span class="step-dot">2</span>
+                    <span class="step-dot">3</span>
+                    <span class="step-dot">4</span>
+                    <span class="step-dot">5</span>
+                </div>
+                <div class="step-names">
+                    <span>About you</span>
+                    <span>Membership</span>
+                    <span>Interests</span>
+                    <span>Declaration</span>
+                    <span>Privacy</span>
+                </div>
+            </div>
+
+            <form id="membershipForm" method="post" action="/membership-application" novalidate>
+
+                <!-- STEP 1 -->
+                <section class="form-step active" data-step="1">
+                    <div class="form-step-heading">
+                        <span class="form-step-number">01</span>
+                        <div>
+                            <h2>About You</h2>
+                            <p>Let's start with a few details about you.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <label class="form-field full-width">
+                            Full name <span class="required">*</span>
+                            <input type="text" name="full_name" required autocomplete="name" placeholder="Enter your full name">
+                        </label>
+
+                        <label class="form-field">
+                            Preferred name
+                            <input type="text" name="preferred_name" placeholder="If different from your full name">
+                        </label>
+
+                        <label class="form-field">
+                            Date of birth
+                            <input type="date" name="date_of_birth">
+                        </label>
+
+                        <label class="form-field">
+                            Age
+                            <input type="number" name="age" min="1" max="120" placeholder="Your age">
+                        </label>
+
+                        <label class="form-field">
+                            Phone number
+                            <input type="tel" name="phone" autocomplete="tel" placeholder="+254...">
+                        </label>
+
+                        <label class="form-field">
+                            Email address
+                            <input type="email" name="email" autocomplete="email" placeholder="you@example.com">
+                        </label>
+
+                        <label class="form-field">
+                            County
+                            <input type="text" name="county" placeholder="County">
+                        </label>
+
+                        <label class="form-field">
+                            Subcounty
+                            <input type="text" name="subcounty" placeholder="Subcounty">
+                        </label>
+
+                        <label class="form-field">
+                            Ward
+                            <input type="text" name="ward" placeholder="Ward">
+                        </label>
+
+                        <label class="form-field full-width">
+                            Town / Area of residence
+                            <input type="text" name="residence" placeholder="Where do you currently live?">
+                        </label>
+
+                        <label class="form-field full-width">
+                            Occupation / School / Institution
+                            <input type="text" name="occupation" placeholder="Optional">
+                        </label>
+                    </div>
+                    <p class="form-hint">Fields marked with * are required.</p>
+                </section>
+
+                <!-- STEP 2 -->
+                <section class="form-step" data-step="2">
+                    <div class="form-step-heading">
+                        <span class="form-step-number">02</span>
+                        <div>
+                            <h2>Membership Category</h2>
+                            <p>Choose the category that best describes your application.</p>
+                        </div>
+                    </div>
+
+                    <div class="membership-options">
+                        <label class="membership-option">
+                            <input type="radio" name="membership_category" value="ordinary" required>
+                            <span>
+                                <strong>Ordinary Member</strong>
+                                <small>For individuals admitted as ordinary members under the organisation's rules.</small>
+                            </span>
+                        </label>
+
+                        <label class="membership-option">
+                            <input type="radio" name="membership_category" value="associate">
+                            <span>
+                                <strong>Associate Member</strong>
+                                <small>For individuals who support the organisation's work. Associate membership does not carry automatic voting rights.</small>
+                            </span>
+                        </label>
+
+                        <label class="membership-option">
+                            <input type="radio" name="membership_category" value="honorary">
+                            <span>
+                                <strong>Honorary Member</strong>
+                                <small>For individuals recognised for exceptional contribution or support, without automatic voting rights.</small>
+                            </span>
+                        </label>
+
+                        <label class="membership-option">
+                            <input type="radio" name="membership_category" value="other">
+                            <span>
+                                <strong>Other / To be advised</strong>
+                                <small>If you are unsure which category applies to you.</small>
+                            </span>
+                        </label>
+                    </div>
+
+                    <label class="form-field full-width other-category-field" id="otherCategoryField" hidden>
+                        Please specify, if known
+                        <input type="text" name="other_category" placeholder="Your preferred category">
+                    </label>
+
+                    <div class="membership-notice fee-notice">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>Ordinary membership currently has a one-time, non-refundable registration fee of KSh 200. There is no compulsory annual membership fee currently. Associate and honorary membership do not carry automatic voting rights under the By-Laws.</span>
+                    </div>
+                </section>
+
+                <!-- STEP 3 -->
+                <section class="form-step" data-step="3">
+                    <div class="form-step-heading">
+                        <span class="form-step-number">03</span>
+                        <div>
+                            <h2>Your Interests & Contribution</h2>
+                            <p>Tell us what you care about and how you would like to participate.</p>
+                        </div>
+                    </div>
+
+                    <fieldset class="interest-fieldset">
+                        <legend>Which areas interest you? <span class="optional-text">(Select all that apply)</span></legend>
+
+                        <div class="interest-grid">
+                            <label><input type="checkbox" name="interests" value="Mental health awareness and advocacy"> Mental health awareness and advocacy</label>
+                            <label><input type="checkbox" name="interests" value="Community outreach and engagement"> Community outreach and engagement</label>
+                            <label><input type="checkbox" name="interests" value="Art, creativity and storytelling"> Art, creativity and storytelling</label>
+                            <label><input type="checkbox" name="interests" value="Peer connection and community activities"> Peer connection and community activities</label>
+                            <label><input type="checkbox" name="interests" value="Education, research or digital innovation"> Education, research or digital innovation</label>
+                            <label><input type="checkbox" name="interests" value="Volunteering and programme support"> Volunteering and programme support</label>
+                            <label><input type="checkbox" name="interests" value="Partnerships and resource mobilisation"> Partnerships / resource mobilisation</label>
+                            <label><input type="checkbox" name="interests" value="Other"> Other</label>
+                        </div>
+                    </fieldset>
+
+                    <label class="form-field full-width">
+                        Skills / experience you would like to contribute
+                        <textarea name="skills" rows="4" placeholder="Tell us about your skills, experience or knowledge..."></textarea>
+                    </label>
+
+                    <label class="form-field full-width">
+                        Activities you would like to participate in
+                        <textarea name="participation_areas" rows="4" placeholder="What would you enjoy getting involved in?"></textarea>
+                    </label>
+
+                    <label class="form-field full-width">
+                        Support or accessibility arrangements that would help you participate
+                        <textarea name="accessibility_support" rows="3" placeholder="Optional. Share only what you feel comfortable sharing."></textarea>
+                    </label>
+                </section>
+
+                <!-- STEP 4 -->
+                <section class="form-step" data-step="4">
+                    <div class="form-step-heading">
+                        <span class="form-step-number">04</span>
+                        <div>
+                            <h2>Applicant Declaration</h2>
+                            <p>Please read the declaration carefully before proceeding.</p>
+                        </div>
+                    </div>
+
+                    <div class="declaration-box">
+                        <p>By submitting this application, I declare that:</p>
+                        <ul>
+                            <li>The information I have provided is accurate to the best of my knowledge.</li>
+                            <li>I agree to support the vision, mission and objectives of pART of US and to abide by its Constitution, By-Laws and applicable policies.</li>
+                            <li>I will uphold the values of compassion, inclusiveness, honesty and integrity, authenticity, confidentiality, connection and growth.</li>
+                            <li>I will respect the dignity, privacy, rights and diversity of members and programme participants, and handle personal stories and information responsibly.</li>
+                            <li>I will act responsibly, protect the organisation's property and reputation, disclose conflicts of interest, and not misuse organisational resources, authority or information.</li>
+                            <li>I will participate within my competence and follow applicable safeguarding and conduct requirements.</li>
+                        </ul>
+                    </div>
+
+                    <label class="declaration-check">
+                        <input type="checkbox" name="declaration_accepted" value="yes" required>
+                        <span>I have read and agree to the declaration above. <span class="required">*</span></span>
+                    </label>
+
+                    <div class="form-grid">
+                        <label class="form-field">
+                            Type your full name as your signature <span class="required">*</span>
+                            <input type="text" name="declaration_name" required placeholder="Your full name">
+                        </label>
+
+                        <label class="form-field">
+                            Date <span class="required">*</span>
+                            <input type="date" name="declaration_date" id="declarationDate" required>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- STEP 5 -->
+                <section class="form-step" data-step="5">
+                    <div class="form-step-heading">
+                        <span class="form-step-number">05</span>
+                        <div>
+                            <h2>Privacy & Communication</h2>
+                            <p>Choose how you would like us to use your information and contact you.</p>
+                        </div>
+                    </div>
+
+                    <div class="privacy-box">
+                        <h3>How we handle your information</h3>
+                        <p>Your information will be used for membership administration, communication about organisation activities and related organisational purposes. Access will be limited to authorised persons and information will be handled in accordance with applicable data-protection requirements and organisation policies.</p>
+                    </div>
+
+                    <fieldset class="consent-fieldset">
+                        <legend>May we contact you with membership updates and information about activities?</legend>
+                        <div class="radio-inline">
+                            <label><input type="radio" name="communication_consent" value="yes"> Yes</label>
+                            <label><input type="radio" name="communication_consent" value="no"> No</label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="consent-fieldset">
+                        <legend>Optional media consent</legend>
+                        <p>May pART of US use photographs or recordings in which you are identifiable for organisation communications?</p>
+                        <div class="radio-inline">
+                            <label><input type="radio" name="media_consent" value="yes"> Yes</label>
+                            <label><input type="radio" name="media_consent" value="no"> No</label>
+                        </div>
+                        <small>This consent is optional and is not a condition of membership. Specific consent may be requested for particular activities or sensitive stories.</small>
+                    </fieldset>
+
+                    <div class="membership-notice">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Your application will be submitted for review. Submission does not mean that membership has been approved.</span>
+                    </div>
+
+                    <div class="application-review-note">
+                        <h3>Before you submit</h3>
+                        <p>Please check that your details are correct and that you have completed all required fields.</p>
+                    </div>
+                </section>
+
+                {% if submission_error %}
+                <div class="form-error" role="alert">{{ submission_error }}</div>
+                {% endif %}
+                <div class="form-error" id="formError" role="alert" aria-live="polite"></div>
+
+                <div class="form-navigation">
+                    <button type="button" id="backButton" class="form-back-button" disabled>
+                        <i class="fa-solid fa-arrow-left"></i> Back
+                    </button>
+                    <button type="button" id="nextButton" class="form-next-button">
+                        Continue <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button type="submit" id="submitButton" class="form-next-button" hidden>
+                        Submit application <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+
+            </form>
+
+            <p class="paper-form-note">
+                <i class="fa-solid fa-file-pdf"></i>
+                Prefer a paper application? You can request a physical copy from pART of US.
+            </p>
+        </div>
+    </section>
+</main>
+
+<script src="/static/js/membership.js" defer></script>
+{% endblock %}

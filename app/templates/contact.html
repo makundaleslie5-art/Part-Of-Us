@@ -8,21 +8,21 @@
     padding: 75px 8%;
     text-align: center;
     color: white;
-    background: linear-gradient(120deg, #193f29, #70452d);
+    background: linear-gradient(120deg, #013220, #006400);
 }
 .contact-hero h1 {
-    color: #f2c94c;
+    color: #F5F5DC;
     font-family: 'Patrick Hand', cursive;
     font-size: clamp(40px, 6vw, 58px);
 }
 .contact-section {
     padding: 65px 8%;
-    background: #fffaf0;
+    background: #F5F5DC;
     text-align: center;
 }
 .contact-section h2,
 .contact-details h2 {
-    color: #285c35;
+    color: #013220;
     font-family: 'Patrick Hand', cursive;
     font-size: 36px;
 }
@@ -31,12 +31,12 @@
     margin: 10px auto 25px;
 }
 .contact-details {
-    background: #193f29;
+    background: #013220;
     color: white;
     padding: 60px 8%;
     text-align: center;
 }
-.contact-details h2 { color: #f2c94c; }
+.contact-details h2 { color: #F5F5DC; }
 .details-container {
     max-width: 1000px;
     margin: 35px auto;
@@ -51,7 +51,7 @@
 }
 .detail-card i {
     font-size: 27px;
-    color: #f2c94c;
+    color: #F5F5DC;
     margin-bottom: 14px;
 }
 .detail-card h3 { margin-bottom: 10px; }
@@ -60,12 +60,12 @@
     color: white;
     overflow-wrap: anywhere;
 }
-.detail-card a:hover { color: #f2c94c; }
+.detail-card a:hover { color: #F5F5DC; }
 .contact-social-heading {
     margin-top: 40px;
     font-family: 'Patrick Hand', cursive;
     font-size: 30px;
-    color: #f2c94c;
+    color: #F5F5DC;
 }
 .contact-social-links {
     display: flex;
@@ -86,12 +86,37 @@
     font-size: 21px;
 }
 .contact-social-links a:hover {
-    background: #f2c94c;
-    color: #193f29;
+    background: #F5F5DC;
+    color: #013220;
 }
 @media(max-width:750px) {
     .details-container { grid-template-columns: 1fr; }
 }
+
+/* CONTACT PAGE CORAL AND ORANGE ACCENTS */
+.detail-card i {
+    color: #FF5349;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.detail-card:hover i {
+    color: #FF4500;
+    transform: translateY(-4px);
+}
+
+.contact-social-links a {
+    border-color: #FF5349;
+    transition: background 0.25s ease, color 0.25s ease,
+                transform 0.25s ease;
+}
+
+.contact-social-links a:hover {
+    background: #FF4500;
+    border-color: #FF4500;
+    color: #F5F5DC;
+    transform: translateY(-4px);
+}
+
 </style>
 {% endblock %}
 

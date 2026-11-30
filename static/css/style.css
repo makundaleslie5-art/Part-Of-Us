@@ -1194,3 +1194,114 @@ footer {
     }
 }
 
+
+/* =====================================
+   PROFESSIONAL FINISHING TOUCHES
+===================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.btn,
+.btn-outline {
+    transition: background-color 0.25s ease,
+                color 0.25s ease,
+                border-color 0.25s ease,
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.btn:hover {
+    box-shadow: 0 8px 20px rgba(1, 50, 32, 0.18);
+}
+
+.programme-card {
+    border: 1px solid rgba(1, 50, 32, 0.08);
+    border-bottom: 4px solid var(--green);
+    border-radius: 16px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.programme-card:hover {
+    box-shadow: 0 16px 38px rgba(1, 50, 32, 0.12);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+
+/* =====================================
+   PART OF US - CORAL AND ORANGE ACCENTS
+===================================== */
+
+/* Primary action buttons */
+.btn {
+    background: var(--red);
+    color: var(--yellow);
+}
+
+.btn:hover {
+    background: var(--orange);
+    color: var(--white);
+}
+
+/* Secondary buttons */
+.btn-outline:hover {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--yellow);
+}
+
+/* Programme numbers */
+.programme-number {
+    color: var(--red);
+    font-weight: 900;
+}
+
+/* Subtle accent along programme cards */
+.programme-card {
+    border-top: 3px solid transparent;
+}
+
+.programme-card:hover {
+    border-top-color: var(--orange);
+}
+
+/* Decorative underline below section headings */
+.section-heading h2::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 4px;
+    margin: 12px auto 0;
+    border-radius: 5px;
+    background: var(--red);
+}
+
+/* Small orange accent on hover */
+.section-heading h2:hover::after {
+    background: var(--orange);
+}
+
