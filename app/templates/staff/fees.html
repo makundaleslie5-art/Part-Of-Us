@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Membership Fees | pART of US</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#193f29;font-family:Arial,sans-serif}
+header{padding:22px 5%;background:#193f29;color:white;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+main{max-width:1200px;margin:35px auto;padding:0 20px}
+a{color:#285c35;font-weight:bold;text-decoration:none}
+.panel{background:white;padding:23px;border-radius:12px;margin-bottom:22px;box-shadow:0 5px 22px rgba(25,63,41,.06)}
+.back{display:inline-block;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px;margin:20px 0}
+.stat{background:#f5f5ef;padding:17px;border-radius:9px}
+.stat strong{display:block;font-size:23px;margin-top:8px}
+form.filters{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+input,select{padding:10px;border:1px solid #ccc;border-radius:7px;max-width:100%}
+button{padding:11px 16px;border:0;border-radius:7px;background:#285c35;color:white;font-weight:bold;cursor:pointer}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:1000px}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #eee;vertical-align:top}
+th{background:#f5f5ef}
+.payment-form{display:grid;grid-template-columns:repeat(2,minmax(110px,1fr));gap:8px;min-width:250px}
+.payment-form select,.payment-form input{width:100%}
+.payment-form button{grid-column:1/-1}
+.status{font-weight:bold}
+.received{color:#285c35}
+.pending{color:#946300}
+.exempt{color:#647268}
+small{color:#68766b}
+@media(max-width:600px){main{padding:0 12px}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+<strong>pART of US · MEMBERSHIP FEES</strong>
+<a href="/staff/dashboard" style="color:white">Staff Dashboard</a>
+</header>
+
+<main>
+<a class="back" href="/staff/dashboard">← Back to Dashboard</a>
+
+<section class="panel">
+<h1>Membership Fees Management</h1>
+<p>Record and monitor membership fee payments. Only mark a payment as received after verification.</p>
+
+<div class="stats">
+<div class="stat">Payment Records<strong>{{ totals.total_records or 0 }}</strong></div>
+<div class="stat">Payments Received<strong>{{ totals.received_count or 0 }}</strong></div>
+<div class="stat">Awaiting Payment<strong>{{ totals.pending_count or 0 }}</strong></div>
+<div class="stat">Not Applicable<strong>{{ totals.exempt_count or 0 }}</strong></div>
+<div class="stat">Total Received<strong>KSh {{ "%.2f"|format(totals.received_amount or 0) }}</strong></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Payment Register</h2>
+
+<form class="filters" method="get" action="/staff/fees">
+<input type="search" name="q" value="{{ search }}" placeholder="Search name, reference or membership number">
+<select name="status">
+<option value="all" {% if status == 'all' %}selected{% endif %}>All statuses</option>
+<option value="received" {% if status == 'received' %}selected{% endif %}>Received</option>
+<option value="not_received" {% if status == 'not_received' %}selected{% endif %}>Not received</option>
+<option value="not_applicable" {% if status == 'not_applicable' %}selected{% endif %}>Not applicable</option>
+</select>
+<button type="submit">Filter</button>
+<a href="/staff/fees">Clear</a>
+</form>
+
+{% if payments %}
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Applicant</th>
+<th>Application</th>
+<th>Membership</th>
+<th>Fee</th>
+<th>Current Status</th>
+<th>Record / Update Payment</th>
+</tr>
+</thead>
+<tbody>
+{% for payment in payments %}
+<tr>
+<td>
+<strong>{{ payment.full_name }}</strong><br>
+<small>{{ payment.phone }}</small><br>
+<small>{{ payment.email }}</small>
+</td>
+<td>
+{{ payment.reference_number }}<br>
+<small>{{ payment.application_status|replace('_',' ')|title }}</small>
+</td>
+<td>{{ payment.membership_number or 'Not registered' }}</td>
+<td>KSh {{ "%.2f"|format(payment.amount) }}</td>
+<td>
+{% if payment.payment_status == 'received' %}
+<span class="status received">Received</span>
+{% elif payment.payment_status == 'not_applicable' %}
+<span class="status exempt">Not applicable</span>
+{% else %}
+<span class="status pending">Not received</span>
+{% endif %}
+{% if payment.payment_date %}<br><small>{{ payment.payment_date }}</small>{% endif %}
+{% if payment.payment_reference %}<br><small>{{ payment.payment_reference }}</small>{% endif %}
+</td>
+<td>
+<form class="payment-form" method="post" action="/staff/fees/{{ payment.application_id }}/record">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<select name="payment_status" required>
+<option value="received" {% if payment.payment_status == 'received' %}selected{% endif %}>Received</option>
+<option value="not_received" {% if payment.payment_status == 'not_received' %}selected{% endif %}>Not received</option>
+<option value="not_applicable" {% if payment.payment_status == 'not_applicable' %}selected{% endif %}>Not applicable</option>
+</select>
+<input type="number" name="amount" min="0" max="1000000" step="0.01" value="{{ '%.2f'|format(payment.amount) }}" required>
+<input type="date" name="payment_date" value="{{ payment.payment_date or '' }}">
+<input type="text" name="payment_reference" maxlength="100" value="{{ payment.payment_reference or '' }}" placeholder="Payment reference">
+<button type="submit">Save Payment Record</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<p>No applications match this search.</p>
+{% endif %}
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Membership Applications | pART of US</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: #fffaf0;
+            color: #193f29;
+            font-family: Arial, sans-serif;
+        }
+        header {
+            background: #193f29;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        header a { color: white; text-decoration: none; }
+        main { max-width: 1150px; margin: 35px auto; padding: 0 18px; }
+        .panel {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 18px rgba(25,63,41,.06);
+        }
+        .counts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
+            gap: 12px;
+        }
+        .count {
+            background: #f5f2e9;
+            padding: 15px;
+            border-radius: 9px;
+        }
+        .count strong { display: block; font-size: 25px; }
+        form.search {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        input, select {
+            padding: 11px;
+            border: 1px solid #ccd5cc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+        button, .button {
+            display: inline-block;
+            padding: 11px 16px;
+            border: 0;
+            border-radius: 7px;
+            background: #f2c94c;
+            color: #193f29;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 750px; }
+        th, td {
+            text-align: left;
+            padding: 13px 10px;
+            border-bottom: 1px solid #e8ece7;
+        }
+        th { background: #f5f2e9; }
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #eee;
+            font-size: 12px;
+        }
+        .pending { background: #fff0c2; }
+        .approved { background: #d9f0df; }
+        .more_information { background: #dcecff; }
+        .not_approved { background: #f8dddd; }
+        .muted { color: #647268; }
+    </style>
+</head>
+<body>
+<header>
+    <strong>pART of US · STAFF PORTAL</strong>
+    <nav>
+        <a href="/staff/dashboard">Dashboard</a>
+        &nbsp; | &nbsp;
+        <a href="/staff/applications">Applications</a>
+    </nav>
+</header>
+
+<main>
+    <section class="panel">
+        <h1>Membership Applications</h1>
+        <p class="muted">Review and manage applications submitted to Part Of Us.</p>
+
+        <div class="counts">
+            <div class="count">
+                <strong>{{ status_counts.get('pending', 0) }}</strong>
+                Pending
+            </div>
+            <div class="count">
+                <strong>{{ status_counts.get('approved', 0) }}</strong>
+                Approved
+            </div>
+            <div class="count">
+                <strong>{{ status_counts.get('more_information', 0) }}</strong>
+                More information
+            </div>
+            <div class="count">
+                <strong>{{ status_counts.get('not_approved', 0) }}</strong>
+                Not approved
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <form class="search" method="get" action="/staff/applications">
+            <input
+                type="search"
+                name="q"
+                value="{{ q }}"
+                placeholder="Search name, reference or email"
+            >
+
+            <select name="status">
+                <option value="all" {% if status == 'all' %}selected{% endif %}>All statuses</option>
+                <option value="pending" {% if status == 'pending' %}selected{% endif %}>Pending</option>
+                <option value="approved" {% if status == 'approved' %}selected{% endif %}>Approved</option>
+                <option value="more_information" {% if status == 'more_information' %}selected{% endif %}>More information</option>
+                <option value="not_approved" {% if status == 'not_approved' %}selected{% endif %}>Not approved</option>
+            </select>
+
+            <button type="submit">Search / Filter</button>
+            <a class="button" href="/staff/applications">Clear</a>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Applications received</h2>
+
+        {% if applications %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Applicant</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Payment</th>
+                        <th>Submitted</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in applications %}
+                    <tr>
+                        <td>{{ item.reference_number }}</td>
+                        <td>
+                            <strong>{{ item.full_name }}</strong><br>
+                            <small>{{ item.email or item.phone or 'No contact details' }}</small>
+                        </td>
+                        <td>{{ item.membership_category|replace('_', ' ')|title }}</td>
+                        <td>
+                            <span class="status {{ item.application_status }}">
+                                {{ item.application_status|replace('_', ' ')|title }}
+                            </span>
+                        </td>
+                        <td>{{ (item.payment_status or 'Not recorded')|replace('_', ' ')|title }}</td>
+                        <td>{{ item.submitted_at }}</td>
+                        <td>
+                            <a class="button" href="/staff/applications/{{ item.id }}">Open</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="muted">No applications match your search.</p>
+        {% endif %}
+    </section>
+</main>
+</body>
+</html>

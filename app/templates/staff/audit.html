@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Staff Audit Trail | pART of US</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#193f29;font-family:Arial,sans-serif}
+header{background:#193f29;color:white;padding:22px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+main{max-width:1200px;margin:35px auto;padding:0 20px}
+a{color:#285c35;text-decoration:none;font-weight:bold}
+.panel{background:white;padding:23px;border-radius:12px;margin:20px 0;box-shadow:0 5px 22px rgba(25,63,41,.06)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-top:20px}
+.stat{background:#f5f5ef;padding:18px;border-radius:9px}
+.stat strong{display:block;font-size:26px;margin-top:8px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+input,select{padding:11px;border:1px solid #ccc;border-radius:7px;max-width:100%}
+button{padding:11px 17px;border:0;border-radius:7px;background:#285c35;color:white;font-weight:bold;cursor:pointer}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th,td{text-align:left;padding:14px 11px;border-bottom:1px solid #eee;vertical-align:top}
+th{background:#f5f5ef}
+small{color:#68766b}
+.empty{text-align:center;padding:35px;color:#68766b}
+.action{font-weight:bold;color:#285c35}
+footer{text-align:center;padding:25px;color:#68766b}
+@media(max-width:600px){main{padding:0 12px}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+<strong>pART of US · STAFF AUDIT TRAIL</strong>
+<a href="/staff/dashboard" style="color:white">Staff Dashboard</a>
+</header>
+
+<main>
+<a href="/staff/dashboard">← Back to Staff Dashboard</a>
+
+<section class="panel">
+<h1>Staff Activity &amp; Audit Trail</h1>
+<p>Review administrative actions recorded by the organisation's staff portal.</p>
+
+<div class="stats">
+<div class="stat">
+Total Audit Records
+<strong>{{ totals.total_records or 0 }}</strong>
+</div>
+<div class="stat">
+Staff Members Recorded
+<strong>{{ totals.staff_count or 0 }}</strong>
+</div>
+<div class="stat">
+Records Displayed
+<strong>{{ records|length }}</strong>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Activity History</h2>
+
+<form class="filters" method="get" action="/staff/audit">
+<input type="search" name="q" value="{{ search }}" placeholder="Search username, action or details">
+<select name="entity">
+<option value="all" {% if entity == 'all' %}selected{% endif %}>All categories</option>
+<option value="application" {% if entity == 'application' %}selected{% endif %}>Applications</option>
+<option value="membership_fee" {% if entity == 'membership_fee' %}selected{% endif %}>Membership fees</option>
+<option value="member" {% if entity == 'member' %}selected{% endif %}>Members</option>
+<option value="staff" {% if entity == 'staff' %}selected{% endif %}>Staff</option>
+</select>
+<button type="submit">Search</button>
+<a href="/staff/audit">Clear</a>
+</form>
+
+{% if records %}
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Date &amp; Time</th>
+<th>Staff Member</th>
+<th>Action</th>
+<th>Category</th>
+<th>Record ID</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+{% for record in records %}
+<tr>
+<td>{{ record.created_at }}</td>
+<td>{{ record.username or 'Unavailable' }}</td>
+<td class="action">{{ record.action|replace('_',' ')|title }}</td>
+<td>{{ record.entity_type|replace('_',' ')|title }}</td>
+<td>{{ record.entity_id or '—' }}</td>
+<td>{{ record.details or 'No additional details' }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<div class="empty">
+<h3>No audit activity found</h3>
+<p>Administrative actions will appear here when they are recorded.</p>
+</div>
+{% endif %}
+</section>
+</main>
+
+<footer>
+pART of US · Private Staff Administration Portal
+</footer>
+</body>
+</html>

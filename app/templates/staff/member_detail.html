@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Member Profile | pART of US</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#193f29;font-family:Arial,sans-serif}
+header{padding:22px 5%;background:#193f29;color:white;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+main{max-width:1000px;margin:35px auto;padding:0 20px}
+a{color:#285c35;font-weight:bold;text-decoration:none}
+.back{display:inline-block;margin-bottom:20px}
+.panel{background:white;padding:25px;margin-bottom:20px;border-radius:12px;box-shadow:0 5px 22px rgba(25,63,41,.06)}
+h2{border-bottom:2px solid #f2c94c;padding-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.field{padding:10px;background:#fafaf6;border-radius:7px;overflow-wrap:anywhere}
+.field small{display:block;color:#68766b;margin-bottom:6px}
+.field strong{font-weight:600}
+.number{font-size:22px;color:#285c35;font-weight:bold}
+.status{font-weight:bold;color:#285c35}
+</style>
+</head>
+<body>
+<header>
+<strong>pART of US · MEMBER PROFILE</strong>
+<a href="/staff/dashboard" style="color:white">Staff Dashboard</a>
+</header>
+<main>
+<a class="back" href="/staff/members">← Back to Members Register</a>
+
+<section class="panel">
+<h1>{{ member.full_name }}</h1>
+<p class="number">{{ member.membership_number }}</p>
+<div class="grid">
+<div class="field"><small>Membership Category</small><strong>{{ member.membership_category|replace('_',' ')|title }}</strong></div>
+<div class="field"><small>Date Registered</small><strong>{{ member.date_registered }}</strong></div>
+<div class="field"><small>Application Reference</small><strong>{{ member.reference_number }}</strong></div>
+<div class="field"><small>Notification Status</small>
+<strong class="status">{% if member.member_notified %}Notified{% else %}Pending{% endif %}</strong>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Personal Information</h2>
+<div class="grid">
+<div class="field"><small>Full Name</small><strong>{{ member.full_name }}</strong></div>
+<div class="field"><small>Preferred Name</small><strong>{{ member.preferred_name or 'Not provided' }}</strong></div>
+<div class="field"><small>Date of Birth</small><strong>{{ member.date_of_birth or 'Not provided' }}</strong></div>
+<div class="field"><small>Age</small><strong>{{ member.age or 'Not provided' }}</strong></div>
+<div class="field"><small>Phone</small><strong>{{ member.phone }}</strong></div>
+<div class="field"><small>Email</small><strong>{{ member.email }}</strong></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Location and Occupation</h2>
+<div class="grid">
+<div class="field"><small>County</small><strong>{{ member.county or 'Not provided' }}</strong></div>
+<div class="field"><small>Subcounty</small><strong>{{ member.subcounty or 'Not provided' }}</strong></div>
+<div class="field"><small>Ward</small><strong>{{ member.ward or 'Not provided' }}</strong></div>
+<div class="field"><small>Residence</small><strong>{{ member.residence or 'Not provided' }}</strong></div>
+<div class="field"><small>Occupation</small><strong>{{ member.occupation or 'Not provided' }}</strong></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Interests and Participation</h2>
+<div class="grid">
+<div class="field"><small>Interests</small><strong>{{ member.interests or 'Not provided' }}</strong></div>
+<div class="field"><small>Skills</small><strong>{{ member.skills or 'Not provided' }}</strong></div>
+<div class="field"><small>Participation Areas</small><strong>{{ member.participation_areas or 'Not provided' }}</strong></div>
+<div class="field"><small>Accessibility Support</small><strong>{{ member.accessibility_support or 'Not provided' }}</strong></div>
+</div>
+</section>
+</main>
+</body>
+</html>

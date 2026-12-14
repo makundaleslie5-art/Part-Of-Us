@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Application Details | pART of US</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: #fffaf0;
+            color: #193f29;
+            font-family: Arial, sans-serif;
+        }
+        header {
+            background: #193f29;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        header a { color: white; text-decoration: none; }
+        main { max-width: 1050px; margin: 30px auto; padding: 0 18px; }
+        .panel {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 18px rgba(25,63,41,.06);
+        }
+        .details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+            gap: 18px;
+        }
+        .field {
+            padding: 12px;
+            background: #f7f5ee;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+        .field small {
+            display: block;
+            color: #647268;
+            margin-bottom: 6px;
+        }
+        .field strong { white-space: pre-wrap; }
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: #fff0c2;
+        }
+        .approved { background: #d9f0df; }
+        .more_information { background: #dcecff; }
+        .not_approved { background: #f8dddd; }
+        label { display: block; font-weight: bold; margin: 14px 0 7px; }
+        select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd5cc;
+            border-radius: 7px;
+            font: inherit;
+        }
+        textarea { min-height: 120px; resize: vertical; }
+        button, .button {
+            display: inline-block;
+            padding: 12px 18px;
+            border: 0;
+            border-radius: 7px;
+            background: #f2c94c;
+            color: #193f29;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .muted { color: #647268; }
+        .review {
+            border-left: 4px solid #285c35;
+            padding: 12px 16px;
+            margin: 14px 0;
+            background: #f7f5ee;
+        }
+        .warning {
+            padding: 14px;
+            border-radius: 8px;
+            background: #e8f3e9;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <strong>pART of US · STAFF PORTAL</strong>
+    <nav>
+        <a href="/staff/dashboard">Dashboard</a>
+        &nbsp; | &nbsp;
+        <a href="/staff/applications">Applications</a>
+    </nav>
+</header>
+
+<main>
+    <p><a href="/staff/applications">← Back to applications</a></p>
+
+    <section class="panel">
+        <h1>Application Details</h1>
+        <p>
+            Reference:
+            <strong>{{ application.reference_number }}</strong>
+        </p>
+        <p>
+            Status:
+            <span class="status {{ application.application_status }}">
+                {{ application.application_status|replace('_', ' ')|title }}
+            </span>
+        </p>
+        <p class="muted">Submitted: {{ application.submitted_at }}</p>
+    </section>
+
+    <section class="panel">
+        <h2>Applicant information</h2>
+        <div class="details">
+            <div class="field"><small>Full name</small><strong>{{ application.full_name }}</strong></div>
+            <div class="field"><small>Preferred name</small><strong>{{ application.preferred_name or 'Not provided' }}</strong></div>
+            <div class="field"><small>Date of birth</small><strong>{{ application.date_of_birth or 'Not provided' }}</strong></div>
+            <div class="field"><small>Age</small><strong>{{ application.age if application.age is not none else 'Not provided' }}</strong></div>
+            <div class="field"><small>Phone</small><strong>{{ application.phone or 'Not provided' }}</strong></div>
+            <div class="field"><small>Email</small><strong>{{ application.email or 'Not provided' }}</strong></div>
+            <div class="field"><small>County</small><strong>{{ application.county or 'Not provided' }}</strong></div>
+            <div class="field"><small>Sub-county</small><strong>{{ application.subcounty or 'Not provided' }}</strong></div>
+            <div class="field"><small>Ward</small><strong>{{ application.ward or 'Not provided' }}</strong></div>
+            <div class="field"><small>Residence</small><strong>{{ application.residence or 'Not provided' }}</strong></div>
+            <div class="field"><small>Occupation</small><strong>{{ application.occupation or 'Not provided' }}</strong></div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Membership information</h2>
+        <div class="details">
+            <div class="field">
+                <small>Membership category</small>
+                <strong>{{ application.membership_category|replace('_', ' ')|title }}</strong>
+            </div>
+            <div class="field">
+                <small>Other category</small>
+                <strong>{{ application.other_category or 'Not applicable' }}</strong>
+            </div>
+            <div class="field">
+                <small>Membership number</small>
+                <strong>{{ application.membership_number or 'Not yet assigned' }}</strong>
+            </div>
+            <div class="field">
+                <small>Registration date</small>
+                <strong>{{ application.date_registered or 'Not registered' }}</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Interests and participation</h2>
+        <div class="details">
+            <div class="field"><small>Interests</small><strong>{{ application.interests or 'Not provided' }}</strong></div>
+            <div class="field"><small>Skills</small><strong>{{ application.skills or 'Not provided' }}</strong></div>
+            <div class="field"><small>Participation areas</small><strong>{{ application.participation_areas or 'Not provided' }}</strong></div>
+            <div class="field"><small>Accessibility support</small><strong>{{ application.accessibility_support or 'None provided' }}</strong></div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Declarations and consent</h2>
+        <div class="details">
+            <div class="field">
+                <small>Declaration accepted</small>
+                <strong>{{ 'Yes' if application.declaration_accepted else 'No' }}</strong>
+            </div>
+            <div class="field">
+                <small>Declaration name</small>
+                <strong>{{ application.declaration_name or 'Not provided' }}</strong>
+            </div>
+            <div class="field">
+                <small>Declaration date</small>
+                <strong>{{ application.declaration_date or 'Not provided' }}</strong>
+            </div>
+            <div class="field">
+                <small>Communication consent</small>
+                <strong>{{ 'Yes' if application.communication_consent else 'No' }}</strong>
+            </div>
+            <div class="field">
+                <small>Media consent</small>
+                <strong>{{ 'Yes' if application.media_consent else 'No' }}</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Membership fee</h2>
+        <div class="details">
+            <div class="field"><small>Fee amount</small><strong>{{ 'KES %.2f'|format(application.fee_amount) if application.fee_amount is not none else 'Not recorded' }}</strong></div>
+            <div class="field"><small>Payment status</small><strong>{{ (application.payment_status or 'Not recorded')|replace('_', ' ')|title }}</strong></div>
+            <div class="field"><small>Payment date</small><strong>{{ application.payment_date or 'Not recorded' }}</strong></div>
+            <div class="field"><small>Payment reference</small><strong>{{ application.payment_reference or 'Not recorded' }}</strong></div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Review history</h2>
+        {% if reviews %}
+            {% for review in reviews %}
+            <div class="review">
+                <strong>{{ review.decision|replace('_', ' ')|title }}</strong>
+                <p class="muted">
+                    Reviewed by {{ review.reviewer }} · {{ review.reviewed_at }}
+                </p>
+                <p>{{ review.remarks or 'No remarks recorded.' }}</p>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="muted">No reviews have been recorded for this application.</p>
+        {% endif %}
+    </section>
+
+    <section class="panel">
+        <h2>Application decision</h2>
+
+        {% if application.application_status == 'approved' %}
+            <div class="warning">
+                This application has already been approved.
+                Membership number:
+                <strong>{{ application.membership_number or 'Not available' }}</strong>
+            </div>
+        {% else %}
+            <p class="muted">
+                Select a decision after reviewing the applicant's information.
+            </p>
+
+            <form method="post" action="/staff/applications/{{ application.id }}/review">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+                <label for="decision">Decision</label>
+                <select name="decision" id="decision" required>
+                    <option value="">Select a decision</option>
+                    <option value="approved">Approve application</option>
+                    <option value="more_information">Request more information</option>
+                    <option value="not_approved">Do not approve</option>
+                </select>
+
+                <label for="remarks">Staff remarks</label>
+                <textarea
+                    name="remarks"
+                    id="remarks"
+                    maxlength="2000"
+                    placeholder="Enter review notes or explain what additional information is required..."
+                ></textarea>
+
+                <p>
+                    <button type="submit">Submit decision</button>
+                </p>
+            </form>
+        {% endif %}
+    </section>
+</main>
+</body>
+</html>

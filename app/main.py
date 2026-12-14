@@ -1,10 +1,21 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
+import os
+from dotenv import load_dotenv
+from starlette.middleware.sessions import SessionMiddleware
 from fastapi import FastAPI, Request, Form
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 import secrets
 from datetime import datetime
 from app.core.database import get_connection, initialize_database
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+load_dotenv(dotenv_path=PROJECT_ROOT / '.env')
+SESSION_SECRET = os.getenv('SESSION_SECRET', '')
+if len(SESSION_SECRET) < 40:
+    raise RuntimeError('SESSION_SECRET must be configured with at least 40 characters.')
+SESSION_HTTPS_ONLY = os.getenv('SESSION_HTTPS_ONLY', 'false').lower() in {'1', 'true', 'yes', 'on'}
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -17,6 +28,15 @@ app = FastAPI(
     description="Together We Grow",
     version="1.0.0",
     lifespan=lifespan
+)
+
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=SESSION_SECRET,
+    session_cookie='pou_staff_session',
+    max_age=28800,
+    same_site='lax',
+    https_only=SESSION_HTTPS_ONLY,
 )
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
@@ -245,3 +265,19 @@ async def submit_membership_application(
 @app.get("/health")
 async def health():
     return {"status": "Part Of Us is running"}
+
+
+from app.routers.staff import router as staff_router
+app.include_router(staff_router)
+
+from app.routers.applications import router as applications_router
+app.include_router(applications_router)
+
+from app.routers.members import router as members_router
+app.include_router(members_router)
+
+from app.routers.fees import router as fees_router
+app.include_router(fees_router)
+
+from app.routers.audit import router as audit_router
+app.include_router(audit_router)
