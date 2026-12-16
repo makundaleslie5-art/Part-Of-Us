@@ -270,6 +270,9 @@ async def health():
 from app.routers.staff import router as staff_router
 app.include_router(staff_router)
 
+from app.routers.production_export import router as production_export_router
+app.include_router(production_export_router)
+
 from app.routers.applications import router as applications_router
 app.include_router(applications_router)
 
